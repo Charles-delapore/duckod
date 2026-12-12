@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "duckod"
+version = "0.1.0"
+description = "DuckDB 2.0 / GeoParquet 2.0 sparse OD builder, pure-CPU sparse spatial interaction models, and dynamic OD anomaly corridor detector."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "@Charles-delapore"},
+]
+keywords = [
+    "gis",
+    "geospatial",
+    "origin-destination",
+    "spatial-interaction",
+    "gravity-model",
+    "radiation-model",
+    "duckdb",
+    "geoparquet",
+    "mobility",
+    "anomaly-detection",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: GIS",
+]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.12",
+    "pandas>=2.1",
+    "pyarrow>=15.0",
+    "geopandas>=1.0",
+    "shapely>=2.0",
+]
+
+[project.optional-dependencies]
+duckdb = [
+    "duckdb>=2.0.0",
+]
+viz = [
+    "lonboard>=0.10",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.urls]
+Homepage = "https://github.com/Charles-delapore/duckod"
+Repository = "https://github.com/Charles-delapore/duckod"
+Issues = "https://github.com/Charles-delapore/duckod/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
